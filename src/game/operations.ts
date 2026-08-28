@@ -89,7 +89,7 @@ export const OPERATIONS: OperationDefinition[] = [
     successText:
       "Volume floods the private desk and the treasury records an exceptional week.",
     failureText: "Surveillance traces the desk and counterparties disappear.",
-    rewards: { cash: 170, liquidity: 10, heat: 12, trust: -4 },
+    rewards: { cash: 105, liquidity: 10, heat: 12, trust: -4 },
     failure: { cash: -80, heat: 18, trust: -12 },
   },
 ];

@@ -65,10 +65,10 @@ export function HowToPlay() {
           It remembers excess.
         </h1>
         <p>
-          Command named operators, build district networks, claim blocks and
-          install crypto-front businesses. Keep Heat below enforcement level.
-          When the registry closes, the most valuable empire becomes The
-          Syndicate.
+          The point is simple: finish with the highest Empire Value. Your score
+          is cash plus blocks and businesses, minus debt. Missions, district
+          reach and faction abilities help that economy; they do not secretly
+          win normal matches.
         </p>
         <button className="primary" onClick={() => setScreen("setup")}>
           Start a quick game
@@ -78,39 +78,40 @@ export function HowToPlay() {
         <article>
           <span>01</span>
           <ShieldCheck />
-          <h2>Set the operation</h2>
+          <h2>Know the finish line</h2>
           <p>
-            Every turn starts with an optional side mission. Spend cash to send
-            a matching specialist and build resources or district reach—or skip
-            it free. This does not move your piece.
+            Every player gets the same number of turns. Quick gives 12 each,
+            Standard 20 and Empire 30. Highest Empire Value wins after the final
+            round.
           </p>
         </article>
         <article>
           <span>02</span>
           <MousePointer2 />
-          <h2>Choose the route</h2>
+          <h2>Run an optional mission</h2>
           <p>
-            Reveal how far you can move, then choose between two named
-            destinations: the free landing or an Express landing two blocks
-            farther for the quoted fare.
+            Spend cash to send a matching specialist for money, reach or
+            economic advantages—or skip free. Missions support your empire but
+            do not move your piece.
           </p>
         </article>
         <article>
           <span>03</span>
           <Map />
-          <h2>Claim the block</h2>
+          <h2>Choose where to move</h2>
           <p>
-            Acquire unowned land. Three of four blocks earns district control
-            and a powerful income multiplier.
+            Reveal movement, then choose between the named free landing or an
+            Express landing two blocks farther for the quoted fare.
           </p>
         </article>
         <article>
           <span>04</span>
           <Building2 />
-          <h2>Build with intent</h2>
+          <h2>Buy and build value</h2>
           <p>
-            Match businesses to district tastes. Pair compatible businesses to
-            create a visible synergy bonus.
+            Blocks and businesses increase Empire Value and generate income.
+            Match businesses to district tastes; three blocks also secure a
+            district multiplier.
           </p>
         </article>
         <article>
@@ -626,10 +627,12 @@ export function Victory() {
         {human && humanStanding >= 0 && (
           <footer>
             <b>Your result: {ordinal(humanStanding + 1)} of {leaders.length} · {money(leaders[humanStanding]!.worth)} net worth</b>
-            {humanClosest && (
+            {game.mode === "rise" && humanClosest ? (
               <span>
                 Your closest objective was {humanClosest.label} at {humanClosest.progress}%.
               </span>
+            ) : (
+              <span>Empire Value = cash + blocks + businesses − debt.</span>
             )}
           </footer>
         )}
@@ -680,8 +683,8 @@ export function Victory() {
         </article>
         <article>
           <Eye />
-          <small>VICTORY DOCTRINE</small>
-          <b>Winning objective</b>
+          <small>WINNING CONDITION</small>
+          <b>{isObjectiveVictory ? "Completed objective" : "Highest Empire Value"}</b>
           <span>
             {doctrine.label} · {winFacts.join(" · ")}
           </span>

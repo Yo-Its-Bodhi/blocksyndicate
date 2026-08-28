@@ -22,31 +22,31 @@ import type {
 
 export const MODE_RULES: Record<
   MatchMode,
-  { label: string; turns: number; cash: number; description: string }
+  { label: string; rounds: number; cash: number; description: string }
 > = {
   quick: {
     label: "Quick",
-    turns: 40,
+    rounds: 12,
     cash: 950,
-    description: "A four-act 15–20 minute land rush.",
+    description: "12 turns each · highest Empire Value wins.",
   },
   standard: {
     label: "Standard",
-    turns: 72,
+    rounds: 20,
     cash: 1150,
-    description: "The full 30–45 minute city story.",
+    description: "20 turns each · a fuller city economy.",
   },
   empire: {
     label: "Empire",
-    turns: 120,
+    rounds: 30,
     cash: 1450,
-    description: "A long-form battle for every skyline.",
+    description: "30 turns each · long-form district warfare.",
   },
   rise: {
     label: "The Rise",
-    turns: 90,
+    rounds: 24,
     cash: 825,
-    description: "A five-act ascent from quiet cell to city-defining network.",
+    description: "24 turns each · five-act objective campaign.",
   },
 };
 
@@ -391,7 +391,7 @@ export function createGame(options: {
     mode: options.mode,
     turn: 1,
     round: 1,
-    maxTurns: MODE_RULES[options.mode].turns,
+    maxTurns: MODE_RULES[options.mode].rounds * (options.aiCount + 1),
     currentPlayerIndex: 0,
     phase: players[0]!.isAI ? "ai" : "planning",
     roll: null,
@@ -1599,11 +1599,11 @@ function doctrineFor(g: GameState, player: Player): GameState["victoryPath"] {
 function finishIfNeeded(g: GameState): boolean {
   const active = g.players.filter((p) => !p.bankrupt);
   const doctrineWinner =
-    g.mode === "rise" && g.campaignChapter < 5
-      ? undefined
-      : active
+    g.mode === "rise" && g.campaignChapter >= 5
+      ? active
           .map((player) => ({ player, path: doctrineFor(g, player) }))
-          .find((candidate) => candidate.path);
+          .find((candidate) => candidate.path)
+      : undefined;
   if (doctrineWinner?.path) {
     g.winnerId = doctrineWinner.player.id;
     g.victoryPath = doctrineWinner.path;

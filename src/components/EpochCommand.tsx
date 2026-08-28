@@ -82,7 +82,7 @@ export function EpochPlanning({
             <h1 id="epoch-command-title">Send an operator—or skip.</h1>
             <p>
               This can earn resources and district reach. It does not move your
-              piece around the city.
+              piece or directly win a normal match.
             </p>
           </div>
           <Radio />
@@ -211,23 +211,33 @@ export function EpochPlanning({
                 </button>
               ))}
             </div>
-            <div
-              className="doctrine-routes"
-              aria-label="Victory doctrine progress"
-            >
-              {doctrines.map((doctrine) => (
-                <article key={doctrine.id}>
-                  <span>
-                    <b>{doctrine.label}</b>
-                    <em>{doctrine.progress}%</em>
-                  </span>
-                  <i>
-                    <u style={{ width: `${doctrine.progress}%` }} />
-                  </i>
-                  <small>{doctrine.detail}</small>
-                </article>
-              ))}
-            </div>
+            {game.mode === "rise" ? (
+              <div
+                className="doctrine-routes"
+                aria-label="Rise finale objective progress"
+              >
+                {doctrines.map((doctrine) => (
+                  <article key={doctrine.id}>
+                    <span>
+                      <b>{doctrine.label}</b>
+                      <em>{doctrine.progress}%</em>
+                    </span>
+                    <i>
+                      <u style={{ width: `${doctrine.progress}%` }} />
+                    </i>
+                    <small>{doctrine.detail}</small>
+                  </article>
+                ))}
+              </div>
+            ) : (
+              <div className="mission-purpose">
+                <b>WHY RUN MISSIONS?</b>
+                <span>
+                  They improve cash, deal power, rent and district income. They
+                  support the real goal: finish #1 in Empire Value.
+                </span>
+              </div>
+            )}
           </section>
         </div>
         <footer className="epoch-commit">

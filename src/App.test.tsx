@@ -45,6 +45,8 @@ describe("complete player interface journey", () => {
     expect(screen.getByText(/build the network/i)).toBeTruthy();
     fireEvent.click(screen.getByRole("button", { name: /play/i }));
     expect(screen.getByText(/organization file/i)).toBeTruthy();
+    expect(screen.getByText(/how to win/i)).toBeTruthy();
+    expect(screen.getAllByText(/12 turns each/i).length).toBeGreaterThan(0);
     expect(screen.getByRole("button", { name: /enter command/i })).toBeTruthy();
     expect(screen.getByRole("button", { name: /redraw rivals/i })).toBeTruthy();
   });
@@ -207,6 +209,7 @@ describe("complete player interface journey", () => {
     expect(
       screen.getByRole("dialog", { name: new RegExp(rival.name, "i") }),
     ).toBeTruthy();
-    expect(screen.getByText(/likely endgame/i)).toBeTruthy();
+    expect(screen.getByText(/est\. empire/i)).toBeTruthy();
+    expect(screen.queryByText(/likely endgame/i)).toBeNull();
   });
 });

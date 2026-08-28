@@ -163,6 +163,11 @@ export function Game() {
   const principal = game.players.find((player) => !player.isAI) ?? active;
   const campaign =
     game.mode === "rise" ? campaignDirective(game, principal.id) : null;
+  const roundLimit = Math.ceil(game.maxTurns / game.players.length);
+  const leaders = standings(game);
+  const principalRank = leaders.findIndex(
+    (entry) => entry.player.id === principal.id,
+  );
   const boardBlock =
     BLOCKS.find((b) => b.id === game.selectedBlockId) ??
     BLOCKS[active.position]!;
@@ -176,7 +181,6 @@ export function Game() {
   const showPropertyDrawer =
     Boolean(game.selectedBlockId) &&
     !["roll", "route", "moving"].includes(game.phase);
-  const leaders = standings(game);
   const compatible = useMemo(
     () =>
       BUSINESSES.map((b) => ({
@@ -209,9 +213,12 @@ export function Game() {
         </button>
         <Brand compact />
         <div className="pulse">
-          <span>{campaign ? `RISE ${campaign.chapter}/5` : "CITY PULSE"}</span>
-          <b>{campaign?.title ?? game.economy.name}</b>
-          <small>{campaign?.goal ?? game.economy.description}</small>
+          <span>{campaign ? `RISE ${campaign.chapter}/5` : "WIN CONDITION"}</span>
+          <b>{campaign?.title ?? "BUILD THE #1 EMPIRE"}</b>
+          <small>
+            {campaign?.goal ??
+              `Cash + blocks + businesses − debt · You are #${principalRank + 1} at ${money(netWorth(game, principal.id))}`}
+          </small>
           {campaign && (
             <i className="campaign-progress">
               <u style={{ width: `${campaign.progress}%` }} />
@@ -219,10 +226,10 @@ export function Game() {
           )}
         </div>
         <div className="turn-meter">
-          <span>ROUND {game.round}</span>
+          <span>ROUND</span>
           <b>
-            {game.turn}
-            <i>/ {game.maxTurns}</i>
+            {game.round}
+            <i>/ {roundLimit}</i>
           </b>
         </div>
         <button
@@ -758,7 +765,7 @@ function RivalDossier({
           <span><small>LIQUIDITY</small><b>{money(rival.cash)}</b></span>
           <span><small>CONTROLLED BLOCKS</small><b>{blocks.length}</b></span>
         </div>
-        {doctrine && (
+        {game.mode === "rise" && doctrine && (
           <div className="rival-doctrine">
             <span><small>LIKELY ENDGAME</small><b>{doctrine.label}</b></span>
             <strong>{Math.round(doctrine.progress)}%</strong>

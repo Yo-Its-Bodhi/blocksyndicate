@@ -46,6 +46,12 @@ const travel = (game: GameState) =>
   resolveArrival(chooseRoute(rollMovement(routeReady(game)), "street"));
 
 describe("deterministic simulation", () => {
+  it("gives every player the advertised number of turns", () => {
+    const twoPlayer = createGame({ ...options, aiCount: 1 });
+    const fourPlayer = createGame({ ...options, aiCount: 3 });
+    expect(twoPlayer.maxTurns / twoPlayer.players.length).toBe(12);
+    expect(fourPlayer.maxTurns / fourPlayer.players.length).toBe(12);
+  });
   it("offers eight distinct Shido factions with unique strategic edges", () => {
     expect(IDENTITIES).toHaveLength(8);
     expect(new Set(IDENTITIES.map((faction) => faction.name)).size).toBe(8);
@@ -264,16 +270,16 @@ describe("deterministic simulation", () => {
       game.logs.some((entry) => entry.text.includes("ENFORCEMENT WIRE")),
     ).toBe(true);
   });
-  it("recognizes a non-economic liquidity victory doctrine", () => {
+  it("does not let a doctrine secretly end a normal match", () => {
     let game = createGame(options);
     game = { ...game, phase: "action" };
     game.resources.p0!.liquidity = 94;
     for (const districtId of Object.keys(game.districtReach.p0!))
       game.districtReach.p0![districtId] = 15;
     game = endTurn(game);
-    expect(game.phase).toBe("finished");
-    expect(game.winnerId).toBe("p0");
-    expect(game.victoryPath).toBe("liquidity");
+    expect(game.phase).not.toBe("finished");
+    expect(game.winnerId).toBeNull();
+    expect(game.victoryPath).toBeNull();
   });
   it("reserves doctrine victory for the final act of The Rise", () => {
     let game = createGame({ ...options, mode: "rise", aiCount: 1 });
@@ -284,6 +290,17 @@ describe("deterministic simulation", () => {
     game = endTurn(game);
     expect(game.phase).not.toBe("finished");
     expect(game.victoryPath).toBeNull();
+  });
+  it("allows an explicit doctrine victory in the final act of The Rise", () => {
+    let game = createGame({ ...options, mode: "rise", aiCount: 1 });
+    game = { ...game, phase: "action", campaignChapter: 5 };
+    game.resources.p0!.liquidity = 94;
+    for (const districtId of Object.keys(game.districtReach.p0!))
+      game.districtReach.p0![districtId] = 15;
+    game = endTurn(game);
+    expect(game.phase).toBe("finished");
+    expect(game.winnerId).toBe("p0");
+    expect(game.victoryPath).toBe("liquidity");
   });
   it("keeps seeded AI tournaments varied without rule-breaking", () => {
     const winners = new Set<string>();

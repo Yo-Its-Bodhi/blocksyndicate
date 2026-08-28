@@ -6,6 +6,7 @@ import {
   Check,
   Clock3,
   Shuffle,
+  Trophy,
   Users,
 } from "lucide-react";
 import { AI_STYLES, IDENTITIES } from "../game/content";
@@ -36,9 +37,25 @@ export function Setup() {
         <span className="eyebrow">ORGANIZATION FILE / 01</span>
         <h1>Choose your network.</h1>
         <p>
-          Set the pressure, select your principal, then commit the first epoch.
+          Build the most valuable empire before the final round.
         </p>
       </div>
+      <section className="setup-win-rule">
+        <Trophy />
+        <span>
+          <small>HOW TO WIN</small>
+          <b>
+            {mode === "rise"
+              ? "Complete the five campaign acts"
+              : "Finish #1 in Empire Value"}
+          </b>
+          <p>
+            {mode === "rise"
+              ? "The Rise teaches the systems through visible objectives, then ends with a final doctrine challenge."
+              : `After ${MODE_RULES[mode].rounds} turns each, the highest total wins: cash + blocks + businesses − debt. Missions help your economy but cannot end the match.`}
+          </p>
+        </span>
+      </section>
       <div className="setup-grid">
         <section className="setup-card">
           <div className="card-label">
