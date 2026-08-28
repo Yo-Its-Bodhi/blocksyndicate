@@ -22,12 +22,15 @@ const records=files.map(path=>{
 const total=records.reduce((sum,file)=>sum+file.bytes,0);
 const javascript=records.filter(file=>file.extension==='.js').reduce((sum,file)=>sum+file.gzip,0);
 const css=records.filter(file=>file.extension==='.css').reduce((sum,file)=>sum+file.gzip,0);
-const title=records.find(file=>file.path==='new-carthage-title.png')?.bytes??0;
+const panorama=records.find(file=>file.path==='world/new-carthage-panorama.webp')?.bytes??0;
+const districtArt=records.filter(file=>file.path.startsWith('districts/')&&file.extension==='.webp');
+const largestDistrict=districtArt.reduce((largest,file)=>Math.max(largest,file.bytes),0);
 const budgets=[
   ['total raw build',total,4_000_000],
   ['JavaScript gzip',javascript,120_000],
   ['CSS gzip',css,30_000],
-  ['title artwork',title,2_500_000],
+  ['master panorama',panorama,500_000],
+  ['largest district artwork',largestDistrict,350_000],
 ];
 let failed=false;
 for(const [name,value,limit] of budgets){

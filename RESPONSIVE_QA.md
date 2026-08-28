@@ -16,6 +16,7 @@ The corrected build was subsequently reloaded and exercised through planning →
 | Viewport | Journey surfaces | Page-level overflow | Result |
 |---|---|---:|---|
 | Large desktop | Planning, live execution, settlement | None observed | Passed; high-resolution execution and report surfaces now use a larger physical footprint and readable type |
+| 1920 × 1080 | Redesigned title, setup, command center, Foundry dossier | None (`1920px` client and scroll widths) | Passed; the full-bleed world composition fills the canvas, setup fits without vertical spill, and closed/open property dossiers no longer enlarge the document |
 | 1440 × 900 laptop | Weekly planner | None | Passed after the planner-fit pass; operation, operator, all eight district targets, doctrine progress, command read, and both commitment actions remain visible together without an internal vertical scroll |
 | 390 × 844 | Planning, live execution, settlement | None (`390px` client and scroll widths) | Passed; specialist art remains legible, controls stay in reach, and settlement becomes a bottom sheet |
 
@@ -44,4 +45,4 @@ Operation, operator, district, doctrine, and settlement-change decks intentional
 
 ## Remaining proof
 
-The corrected production build and its core operation journey now pass live large-desktop, 1440×900 laptop, and phone after-capture checks. Final release sign-off still requires dedicated setup and city-turn captures at 1080p, 1440p, and 4K plus a physical touch-device pass.
+The corrected production build and its redesigned core journey now pass live full-HD desktop, 1440×900 laptop, and phone after-capture checks. Final release sign-off still requires dedicated 1440p and 4K captures plus a physical touch-device pass.

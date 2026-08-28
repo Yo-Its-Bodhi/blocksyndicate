@@ -53,7 +53,14 @@ import {
 
 const money = (n: number) => `¤${Math.round(n).toLocaleString()}`;
 const DISTRICT_ART: Record<string, string> = {
+  foundry: "/districts/foundry.webp",
+  lantern: "/districts/lantern.webp",
   meridian: "/districts/meridian.webp",
+  velvet: "/districts/velvet.webp",
+  harbor: "/districts/harbor.webp",
+  junction: "/districts/junction.webp",
+  heights: "/districts/crown.webp",
+  circuit: "/districts/circuit.webp",
 };
 
 export function Game() {

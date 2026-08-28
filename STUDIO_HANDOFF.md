@@ -52,7 +52,8 @@ The command enforces static type checks, all deterministic and interface tests, 
 
 - UI, city board, icons, motion, and procedural visual systems are repository-native CSS/React/SVG work.
 - Fonts are locally bundled open-source Fontsource packages.
-- `public/new-carthage-title.png` is original generated concept art created for this project; it contains no real logos, real cryptocurrency marks, or borrowed game imagery.
+- `public/world/new-carthage-panorama.webp` is original generated environment art created for this project and used as the full-bleed title/setup world anchor.
+- `public/districts/*.webp` contains original generated environment art for all eight New Carthage districts; the images contain no text, logos, cryptocurrency marks, or borrowed game imagery.
 - `public/factions/*.webp` and `public/operators/*.webp` are original generated faction and specialist portraits created for this project, compressed for the shipped interface, and contain no real logos or cryptocurrency marks.
 - No real-money token, wallet, wagering, or paid competitive system exists in the core game.
 
