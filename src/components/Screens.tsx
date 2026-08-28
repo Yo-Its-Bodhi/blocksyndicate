@@ -22,16 +22,23 @@ import {
 import { BLOCKS, IDENTITIES } from "../game/content";
 import {
   blockIncome,
-  controlledDistricts,
   netWorth,
   standings,
   VICTORY_DOCTRINES,
+  victoryDoctrineProgress,
 } from "../game/engine";
 import { useAppStore } from "../store";
 import { Brand } from "./Brand";
 import { Portrait } from "./Portrait";
 
 const money = (n: number) => `¤${Math.round(n).toLocaleString()}`;
+const ordinal = (place: number) =>
+  `${place}${place % 10 === 1 && place % 100 !== 11 ? "st" : place % 10 === 2 && place % 100 !== 12 ? "nd" : place % 10 === 3 && place % 100 !== 13 ? "rd" : "th"}`;
+
+function plainLog(text: string) {
+  const firstSentence = text.match(/^.*?\.(?=\s|$)/)?.[0];
+  return firstSentence ?? text;
+}
 const ShellHeader = ({ title }: { title: string }) => {
   const setScreen = useAppStore((s) => s.setScreen);
   return (
@@ -513,6 +520,42 @@ export function Victory() {
     leaders.find((leader) => leader.player.id === game.winnerId) ?? leaders[0]!;
   const doctrine = VICTORY_DOCTRINES[game.victoryPath ?? "economic"];
   const human = game.players.find((p) => !p.isAI);
+  const humanStanding = leaders.findIndex((leader) => leader.player.id === human?.id);
+  const winnerResources = game.resources[winner.player.id];
+  const winnerReach = Object.values(game.districtReach[winner.player.id] ?? {});
+  const broadDistricts = winnerReach.filter((reach) => reach >= 18).length;
+  const totalReach = winnerReach.reduce((sum, reach) => sum + reach, 0);
+  const tierThreeFronts = Object.values(game.owned).filter(
+    (owned) => owned.ownerId === winner.player.id && owned.level === 3,
+  ).length;
+  const isObjectiveVictory = ["liquidity", "infrastructure", "coalition"].includes(
+    game.victoryPath ?? "",
+  );
+  const winFacts =
+    game.victoryPath === "liquidity"
+      ? [
+          `Liquidity ${winnerResources?.liquidity ?? 0} / 92`,
+          `Total district reach ${totalReach} / 110`,
+        ]
+      : game.victoryPath === "infrastructure"
+        ? [
+            `Compute ${winnerResources?.compute ?? 0} / 92`,
+            `Fully upgraded businesses ${tierThreeFronts} / 4`,
+          ]
+        : game.victoryPath === "coalition"
+          ? [
+              `Influence ${winnerResources?.influence ?? 0} / 92`,
+              `Trust ${winnerResources?.trust ?? 0} / 72`,
+              `Districts with 18+ reach ${broadDistricts} / 3`,
+            ]
+          : game.victoryPath === "survival"
+            ? ["Every rival went bankrupt"]
+            : [`Highest net worth at the turn limit: ${money(winner.worth)}`];
+  const humanClosest = human
+    ? [...victoryDoctrineProgress(game, human.id)].sort(
+        (a, b) => b.progress - a.progress,
+      )[0]
+    : null;
   const biggest = game.stats.biggestPurchase;
   const bestBlock = Object.values(game.owned).sort(
     (a, b) => blockIncome(game, b.blockId) - blockIncome(game, a.blockId),
@@ -558,6 +601,43 @@ export function Victory() {
         <em>{money(winner.worth)}</em>
         <span className="victory-margin">{doctrine.description}</span>
       </section>
+      <section
+        className="victory-explained"
+        style={{ "--winner": winner.player.color } as React.CSSProperties}
+      >
+        <header>
+          <small>WHY THE GAME ENDED</small>
+          <h2>{winner.player.name} completed {doctrine.label}</h2>
+          <p>
+            {isObjectiveVictory
+              ? "This was an objective victory, not a cash-ranking victory. Completing all requirements below ends the match immediately, even if another player has more net worth."
+              : game.victoryPath === "survival"
+                ? "This was a survival victory. The last solvent organization wins immediately."
+                : "The turn limit was reached, so the organization with the highest net worth won."}
+          </p>
+        </header>
+        <div className="victory-requirements">
+          {winFacts.map((fact) => (
+            <span key={fact}>
+              <Check /> {fact}
+            </span>
+          ))}
+        </div>
+        {human && humanStanding >= 0 && (
+          <footer>
+            <b>Your result: {ordinal(humanStanding + 1)} of {leaders.length} · {money(leaders[humanStanding]!.worth)} net worth</b>
+            {humanClosest && (
+              <span>
+                Your closest objective was {humanClosest.label} at {humanClosest.progress}%.
+              </span>
+            )}
+          </footer>
+        )}
+      </section>
+      <div className="standings-label">
+        <b>NET WORTH AT GAME END</b>
+        <span>{isObjectiveVictory ? "Ranking shown for context—the completed objective decided the winner." : "This ranking decided the winner."}</span>
+      </div>
       <section className="final-standings">
         {leaders.map((l, i) => (
           <article
@@ -601,26 +681,25 @@ export function Victory() {
         <article>
           <Eye />
           <small>VICTORY DOCTRINE</small>
-          <b>{doctrine.label}</b>
+          <b>Winning objective</b>
           <span>
-            {controlledDistricts(game, winner.player.id).join(" · ") ||
-              doctrine.description}
+            {doctrine.label} · {winFacts.join(" · ")}
           </span>
         </article>
       </section>
       <section className="city-obituary">
         <header>
-          <span>THE NIGHT EDITION</span>
-          <h2>How the city changed hands</h2>
+          <span>THE FINAL TURNS</span>
+          <h2>What happened just before the win</h2>
         </header>
         <div>
           {story.length ? (
             story.map((entry, index) => (
               <article key={entry.id}>
                 <small>
-                  CHAPTER {index + 1} · TURN {entry.turn}
+                  TURNING POINT {index + 1} · TURN {entry.turn}
                 </small>
-                <p>{entry.text}</p>
+                <p>{plainLog(entry.text)}</p>
               </article>
             ))
           ) : (
@@ -634,7 +713,7 @@ export function Victory() {
           )}
         </div>
         <footer>
-          <small>MARKETS SURVIVED</small>
+          <small>MARKET CONDITIONS</small>
           <p>{game.marketHistory.slice(0, 4).join("  /  ")}</p>
         </footer>
       </section>

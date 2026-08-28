@@ -83,6 +83,37 @@ describe("complete player interface journey", () => {
     expect(mastery.doctrines).toContain("liquidity");
   });
 
+  it("explains an objective victory separately from the net-worth ranking", () => {
+    useAppStore.getState().newGame({
+      mode: "quick",
+      aiCount: 1,
+      difficulty: "sharp",
+      identityIndex: 0,
+    });
+    const game = useAppStore.getState().game!;
+    const winner = game.players.find((player) => player.isAI)!;
+    game.phase = "finished";
+    game.winnerId = winner.id;
+    game.victoryPath = "coalition";
+    game.resources[winner.id]!.influence = 96;
+    game.resources[winner.id]!.trust = 78;
+    const districts = Object.keys(game.districtReach[winner.id]!);
+    for (const districtId of districts.slice(0, 3)) {
+      game.districtReach[winner.id]![districtId] = 20;
+    }
+    useAppStore.setState({ game: { ...game }, screen: "victory" });
+
+    render(<App />);
+
+    expect(screen.getByText(/why the game ended/i)).toBeTruthy();
+    expect(screen.getByText(/objective victory, not a cash-ranking victory/i)).toBeTruthy();
+    expect(screen.getAllByText(/influence 96 \/ 92/i).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/trust 78 \/ 72/i).length).toBeGreaterThan(0);
+    expect(
+      screen.getAllByText(/districts with 18\+ reach 3 \/ 3/i).length,
+    ).toBeGreaterThan(0);
+  });
+
   it("supports a full operation cadence and returns to city movement", () => {
     useAppStore.getState().newGame({
       mode: "quick",
