@@ -1,0 +1,20 @@
+{
+  "name": "Block Syndicate",
+  "short_name": "Syndicate",
+  "description": "Command a crypto-noir empire in New Carthage.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#070a08",
+  "theme_color": "#0b0d0c",
+  "categories": ["games", "strategy"],
+  "icons": [
+    {
+      "src": "/block-syndicate-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
