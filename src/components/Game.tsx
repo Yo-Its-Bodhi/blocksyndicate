@@ -173,6 +173,9 @@ export function Game() {
   const isMine = owner?.id === active.id && !active.isAI;
   const pending =
     game.phase === "property" && game.pendingBlockId === boardBlock.id;
+  const showPropertyDrawer =
+    Boolean(game.selectedBlockId) &&
+    !["roll", "route", "moving"].includes(game.phase);
   const leaders = standings(game);
   const compatible = useMemo(
     () =>
@@ -313,30 +316,33 @@ export function Game() {
           {game.phase === "roll" && !active.isAI && (
             <>
               <p>
-                <b>Where will the city take you?</b>
-                <span>Draw a route, then choose how hard to push it.</span>
+                <b>Step 2: move your piece.</b>
+                <span>
+                  You are at {BLOCKS[active.position]!.name}. Reveal your move,
+                  then choose between two exact destinations.
+                </span>
               </p>
               <button
                 className="primary roll-button"
                 onClick={() => act("roll", store.roll)}
               >
-                <i className="transit-die">{game.roll ?? "NC"}</i> Draw the
-                route
+                <i className="transit-die">{game.roll ?? "NC"}</i> Reveal
+                movement
               </button>
             </>
           )}
           {game.phase === "route" && !active.isAI && (
             <>
               <p>
-                <b>Route {game.roll} is live.</b>
+                <b>Choose where to land.</b>
                 <span>
-                  Street reaches{" "}
+                  Move {game.roll} blocks free to{" "}
                   {
                     BLOCKS[
                       (active.position + (game.roll ?? 0)) % BLOCKS.length
                     ]!.name
                   }
-                  . Express skips ahead for {money(expressCost)}.
+                  , or pay {money(expressCost)} to move two blocks farther.
                 </span>
               </p>
               <div className="route-choice">
@@ -344,16 +350,31 @@ export function Game() {
                   className="secondary"
                   onClick={() => store.route("street")}
                 >
-                  <small>STREET LINE</small>
-                  <b>{game.roll} blocks</b>
+                  <small>FREE · {game.roll} BLOCKS</small>
+                  <b>
+                    {
+                      BLOCKS[
+                        (active.position + (game.roll ?? 0)) % BLOCKS.length
+                      ]!.name
+                    }
+                  </b>
                 </button>
                 <button
                   className="primary"
                   disabled={active.cash < expressCost}
                   onClick={() => store.route("express")}
                 >
-                  <small>EXPRESS · {money(expressCost)}</small>
-                  <b>{Math.min(8, (game.roll ?? 0) + 2)} blocks</b>
+                  <small>
+                    EXPRESS {money(expressCost)} · {Math.min(8, (game.roll ?? 0) + 2)} BLOCKS
+                  </small>
+                  <b>
+                    {
+                      BLOCKS[
+                        (active.position + Math.min(8, (game.roll ?? 0) + 2)) %
+                          BLOCKS.length
+                      ]!.name
+                    }
+                  </b>
                 </button>
               </div>
             </>
@@ -466,7 +487,7 @@ export function Game() {
         </button>
       </section>
       <section
-        className={`property-drawer ${game.selectedBlockId ? "open" : ""}`}
+        className={`property-drawer ${showPropertyDrawer ? "open" : ""}`}
         style={
           {
             "--accent": selectedDistrict.accent,

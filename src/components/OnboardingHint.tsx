@@ -2,7 +2,7 @@ import { ArrowRight, Building2, MapPinned, Route, X } from 'lucide-react';
 import type { GameState } from '../game/types';
 
 const hints=[
- {icon:Route,label:'FIRST SIGNATURE',title:'Choose the route',text:'Draw the line, then compare destinations. Street is free; Express normally costs ¤30 and reaches two blocks farther. Faction edges can change the fare.'},
+ {icon:Route,label:'CITY MOVEMENT',title:'Choose where you land',text:'Your side mission is over; this is the board move. Reveal movement, then compare the exact free and Express destinations. Express normally costs ¤30 and goes two blocks farther.'},
  {icon:MapPinned,label:'LAND REGISTRY',title:'Land is only leverage',text:'You own your first title. The block earns rent, but its real value begins when a business opens.'},
  {icon:Building2,label:'STREET STRATEGY',title:'Build a combination',text:'Match businesses to district tastes and shared tags. Three titles also secure district control.'},
 ];

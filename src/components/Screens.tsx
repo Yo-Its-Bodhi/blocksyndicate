@@ -73,8 +73,9 @@ export function HowToPlay() {
           <ShieldCheck />
           <h2>Set the operation</h2>
           <p>
-            Every epoch begins at the command table. Match an operation to the
-            right specialist and target the district your network needs.
+            Every turn starts with an optional side mission. Spend cash to send
+            a matching specialist and build resources or district reach—or skip
+            it free. This does not move your piece.
           </p>
         </article>
         <article>
@@ -82,9 +83,9 @@ export function HowToPlay() {
           <MousePointer2 />
           <h2>Choose the route</h2>
           <p>
-            Draw a route, then ride the street line or pay the quoted fare to
-            take the express two blocks farther. Faction edges can change the
-            fare.
+            Reveal how far you can move, then choose between two named
+            destinations: the free landing or an Express landing two blocks
+            farther for the quoted fare.
           </p>
         </article>
         <article>

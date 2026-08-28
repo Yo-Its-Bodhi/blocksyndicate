@@ -22,6 +22,14 @@ import type { GameState } from "../game/types";
 import { OperatorPortrait } from "./OperatorPortrait";
 
 const money = (value: number) => `¤${Math.round(value).toLocaleString()}`;
+const outcome = (values: object) =>
+  Object.entries(values)
+    .map(([key, value]) => {
+      const amount = Number(value);
+      const label = key === "cash" ? "CASH" : key.toUpperCase();
+      return `${label} ${amount > 0 ? "+" : ""}${amount}`;
+    })
+    .join(" · ");
 
 export function EpochPlanning({
   game,
@@ -70,19 +78,28 @@ export function EpochPlanning({
             <b>{game.epoch.toString().padStart(2, "0")}</b>
           </div>
           <div>
-            <span>NEW CARTHAGE / PRIVATE COMMAND NETWORK</span>
-            <h1 id="epoch-command-title">Set the week in motion.</h1>
+            <span>STEP 1 OF YOUR TURN / OPTIONAL SIDE MISSION</span>
+            <h1 id="epoch-command-title">Send an operator—or skip.</h1>
             <p>
-              Choose the operation, trust it to one person, and release the plan
-              into the city.
+              This can earn resources and district reach. It does not move your
+              piece around the city.
             </p>
           </div>
           <Radio />
         </header>
+        <aside className="mission-explainer" aria-label="How operator missions work">
+          <b>YOUR TURN</b>
+          <span className="active"><strong>1</strong><em>Side mission<small>optional</small></em></span>
+          <ArrowRight />
+          <span><strong>2</strong><em>City move<small>choose a destination</small></em></span>
+          <ArrowRight />
+          <span><strong>3</strong><em>Property<small>buy, build, or act</small></em></span>
+          <p>Pick a mission, its matching specialist, and a district. Sending them costs cash and can succeed or fail. Skipping is free.</p>
+        </aside>
         <div className="epoch-body">
           <section className="operation-column">
             <div className="command-label">
-              <Activity /> 01 / OPERATION
+              <Activity /> A / CHOOSE A SIDE MISSION
             </div>
             <div className="operation-grid">
               {OPERATIONS.map((item) => (
@@ -97,7 +114,13 @@ export function EpochPlanning({
                 >
                   <span>{item.category}</span>
                   <b>{item.name}</b>
-                  <p>{item.description}</p>
+                  <p>
+                    {item.description}
+                    <strong>Success: {outcome(item.rewards)}</strong>
+                    <strong className="failure">
+                      Failure: {outcome(item.failure)}
+                    </strong>
+                  </p>
                   <footer>
                     <em>{money(item.cost)}</em>
                     <small>
@@ -119,7 +142,7 @@ export function EpochPlanning({
           </section>
           <section className="assignment-column">
             <div className="command-label">
-              <Users /> 02 / OPERATOR
+              <Users /> B / CHOOSE THE SPECIALIST
             </div>
             <div className="operator-deck">
               {matching.map((member) => (
@@ -168,7 +191,7 @@ export function EpochPlanning({
               ))}
             </div>
             <div className="command-label district-label">
-              <Eye /> 03 / TARGET DISTRICT
+              <Eye /> C / CHOOSE WHERE TO BUILD REACH
             </div>
             <div className="district-targets">
               {DISTRICTS.map((district) => (
@@ -211,7 +234,7 @@ export function EpochPlanning({
           <div>
             <ShieldCheck />
             <span>
-              <small>COMMAND READ</small>
+              <small>MISSION SUMMARY</small>
               <b>
                 {selected
                   ? `${selected.callsign} / ${operation.name} / ${DISTRICTS.find((d) => d.id === districtId)?.name}`
@@ -221,14 +244,14 @@ export function EpochPlanning({
           </div>
           <span className="epoch-actions">
             <button className="stay-dark" onClick={onSkip}>
-              Stay dark <small>preserve capital</small>
+              Skip mission <small>go to city move</small>
             </button>
             <button
               className="primary"
               disabled={!operatorId || player.cash < operation.cost}
               onClick={() => onCommit(operation.id, operatorId, districtId)}
             >
-              Commit operation <ArrowRight />
+              Send operator <ArrowRight />
             </button>
           </span>
         </footer>
@@ -356,14 +379,14 @@ export function EpochSettlement({
         </div>
         <footer>
           <p>
-            <b>The city has moved.</b>
+            <b>The side mission is complete.</b>
             <span>
-              Review the result, then choose your physical route through New
+              These are its effects. Next, choose where your piece moves in New
               Carthage.
             </span>
           </p>
           <button className="primary" onClick={onClose}>
-            Return to command <ArrowRight />
+            Continue to city move <ArrowRight />
           </button>
         </footer>
       </section>

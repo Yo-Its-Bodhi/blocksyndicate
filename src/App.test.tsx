@@ -92,12 +92,13 @@ describe("complete player interface journey", () => {
     });
     render(<App />);
     expect(
-      screen.getByRole("dialog", { name: /set the week in motion/i }),
+      screen.getByRole("dialog", { name: /send an operator—or skip/i }),
     ).toBeTruthy();
+    expect(screen.getByText(/does not move your piece/i)).toBeTruthy();
     expect(
       screen.getByRole("img", { name: /anika rao, trader specialist/i }),
     ).toBeTruthy();
-    fireEvent.click(screen.getByRole("button", { name: /commit operation/i }));
+    fireEvent.click(screen.getByRole("button", { name: /send operator/i }));
     expect(useAppStore.getState().game?.phase).toBe("executing");
     expect(
       screen.getByRole("img", { name: /anika rao, trader specialist/i }),
@@ -111,10 +112,10 @@ describe("complete player interface journey", () => {
     expect(
       screen.getByRole("img", { name: /anika rao, trader specialist/i }),
     ).toBeTruthy();
-    fireEvent.click(screen.getByRole("button", { name: /return to command/i }));
+    fireEvent.click(screen.getByRole("button", { name: /continue to city move/i }));
     expect(useAppStore.getState().game?.phase).toBe("roll");
     expect(
-      screen.getByRole("button", { name: /draw the route/i }),
+      screen.getByRole("button", { name: /reveal movement/i }),
     ).toBeTruthy();
   });
 
@@ -129,7 +130,7 @@ describe("complete player interface journey", () => {
     game.players[0]!.cash = 0;
     useAppStore.setState({ game: { ...game } });
     render(<App />);
-    fireEvent.click(screen.getByRole("button", { name: /stay dark/i }));
+    fireEvent.click(screen.getByRole("button", { name: /skip mission/i }));
     expect(useAppStore.getState().game?.phase).toBe("roll");
   });
 
@@ -150,6 +151,9 @@ describe("complete player interface journey", () => {
     render(<App />);
     fireEvent.keyDown(window, { key: "r" });
     expect(useAppStore.getState().game?.phase).toBe("route");
+    expect(
+      document.querySelector(".property-drawer")?.classList.contains("open"),
+    ).toBe(false);
     fireEvent.keyDown(window, { key: "1" });
     expect(useAppStore.getState().game?.phase).toBe("moving");
   });

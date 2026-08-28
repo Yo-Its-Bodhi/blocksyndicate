@@ -3819,6 +3819,71 @@ html[data-text-scale="largest"]
 .epoch-command > header > svg {
   color: var(--orange);
 }
+.mission-explainer {
+  display: grid;
+  grid-template-columns: auto auto 14px auto 14px auto minmax(220px, 1fr);
+  align-items: center;
+  gap: 12px;
+  min-height: 58px;
+  padding: 8px 28px;
+  border-bottom: 1px solid #443a32;
+  background: linear-gradient(90deg, #1b1712, #111612 64%);
+}
+.mission-explainer > b {
+  font: 900 8px var(--serif);
+  letter-spacing: .16em;
+  color: #8f887d;
+}
+.mission-explainer > span {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #8f8b82;
+}
+.mission-explainer > span.active {
+  color: #f1e7d9;
+}
+.mission-explainer strong {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border: 1px solid #4a4942;
+  border-radius: 50%;
+  font: 900 9px var(--serif);
+}
+.mission-explainer .active strong {
+  border-color: var(--orange);
+  background: #5b2918;
+}
+.mission-explainer em,
+.mission-explainer small {
+  display: block;
+  font-style: normal;
+  white-space: nowrap;
+}
+.mission-explainer em {
+  font: 800 9px var(--serif);
+  text-transform: uppercase;
+}
+.mission-explainer small {
+  margin-top: 2px;
+  color: #817b73;
+  font: 700 6px var(--serif);
+  letter-spacing: .06em;
+}
+.mission-explainer > svg {
+  width: 12px;
+  color: #6d665e;
+}
+.mission-explainer > p {
+  margin: 0 0 0 8px;
+  padding-left: 16px;
+  border-left: 1px solid #443a32;
+  color: #aaa49a;
+  font-size: 9px;
+  line-height: 1.4;
+}
 .epoch-body {
   display: grid;
   grid-template-columns: 1.15fr 0.85fr;
@@ -3850,7 +3915,7 @@ html[data-text-scale="largest"]
   gap: 8px;
 }
 .operation-grid button {
-  min-height: 132px;
+  min-height: 158px;
   border: 1px solid #2e332e;
   background: #111612;
   text-align: left;
@@ -3881,6 +3946,17 @@ html[data-text-scale="largest"]
   line-height: 1.45;
   color: #7d7972;
   margin: 6px 0 25px;
+}
+.operation-grid button > p strong {
+  display: block;
+  margin-top: 5px;
+  color: #a9baa7;
+  font: 700 7px/1.35 var(--serif);
+  text-transform: uppercase;
+}
+.operation-grid button > p strong.failure {
+  margin-top: 2px;
+  color: #a98676;
 }
 .operation-grid button > footer {
   position: absolute;
@@ -4117,7 +4193,7 @@ html[data-text-scale="largest"]
   }
   .epoch-command {
     display: grid;
-    grid-template-rows: auto minmax(0, 1fr) auto;
+    grid-template-rows: auto auto minmax(0, 1fr) auto;
     max-height: calc(100svh - 24px);
     overflow: hidden;
   }
@@ -4131,6 +4207,10 @@ html[data-text-scale="largest"]
   }
   .epoch-command > header h1 {
     font-size: clamp(30px, 3.4vw, 44px);
+  }
+  .mission-explainer {
+    min-height: 48px;
+    padding-block: 5px;
   }
   .epoch-body {
     min-height: 0;
@@ -4543,6 +4623,26 @@ html[data-text-scale="largest"]
     font-size: 8px;
     line-height: 1.35;
   }
+  .mission-explainer {
+    grid-template-columns: auto 12px auto 12px auto;
+    gap: 6px;
+    padding: 9px 15px;
+    overflow-x: auto;
+  }
+  .mission-explainer > b,
+  .mission-explainer > p {
+    display: none;
+  }
+  .mission-explainer strong {
+    width: 20px;
+    height: 20px;
+  }
+  .mission-explainer em {
+    font-size: 7px;
+  }
+  .mission-explainer small {
+    font-size: 5px;
+  }
   .epoch-body {
     display: block;
     min-height: 0;
@@ -4563,7 +4663,7 @@ html[data-text-scale="largest"]
   .operation-grid button {
     min-width: 78vw;
     scroll-snap-align: start;
-    min-height: 126px;
+    min-height: 158px;
   }
   .operation-grid button > b {
     font-size: 15px;
